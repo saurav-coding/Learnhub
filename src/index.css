@@ -1,0 +1,59 @@
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body{
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+  background-color: black;
+  color: white;
+}
+
+.navbar{
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 50px;
+  background-color: grey;
+
+}
+
+ul{
+  display: flex;
+  gap: 20px;
+  list-style: none;
+}
+
+.hero{
+  height: 80vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.hero h1{
+  font-size: 3rem;
+  margin-bottom: 15px;
+
+}
+
+button{
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+.section{
+  padding: 80px;
+}
+
+.card{
+  background-color: cornflowerblue;
+  padding: 20px;
+  border-radius: 10px;
+  margin-top: 20px;
+}

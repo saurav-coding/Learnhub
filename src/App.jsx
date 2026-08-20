@@ -1,0 +1,787 @@
+// function App(){
+//   return( 
+//     <div>
+
+// const { useEffect } = require("react");
+
+//       <h1>My first react </h1>
+//        <button onclick="hii()">Mujhe Dabao</button>
+
+//        <p>Hello this is react in javascript</p>
+//        <p>Hii this is javascript</p>
+//        <p>Heyy this is javascript</p>
+//        <p>Hii i am Saurav</p>
+//        <p>Hello i am Saurav</p>
+//        <p>Heyy i am saurav</p>
+       
+//     </div>
+//   )
+// }
+
+// export default App; 
+
+// const greeting="hii"
+// function App(){
+//   return(
+//     <h1>Namaste{greeting}</h1>
+//   )
+// }
+
+// export default App;
+
+// const name = "Saurav";
+// const age = 18;
+//const city = "Fridabad";
+//const salary = 20;
+
+//function App() {
+//  return (
+   // <div>
+    //  <h1>Name ij {name}</h1>
+   //   <h1>Age ij {age}</h1>
+   //   <h1>City ij {city}</h1>
+   //   <h1>monthly payout Rs {salary}</h1>
+   // </div>
+  //);
+//}
+
+//export default App;
+
+
+//  function Header() {      
+//    return (
+//      <h1>.</h1>
+//    );
+//  }
+
+//  function Main() {
+//    return (
+//      <p>...</p>
+//    );
+//  }
+
+//  function Footer() {
+//    return (
+//      <h3>Goodnight@2026</h3>
+//    );
+//  }
+
+//  function App() {
+//    return (
+//      <div>
+//        <Header />  
+//        <Main />
+//        <Footer />
+//      </div>
+//    );
+//  }
+
+//  export default App;
+
+
+// import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
+
+// import Home from "./Home";
+// import About from "./About";
+// import Contact from "./Contact";
+
+// function App() {
+//   return (
+//     <BrowserRouter>
+//       <h1>My First SPA</h1>
+
+//       <Link to="/">Home</Link> |{" "}
+//       <Link to="/about">About</Link> |{" "}
+//       <Link to="/contact">Contact</Link>
+
+//       <hr />
+
+//       <Routes>
+//         <Route path="/" element={<Home />} />
+//         <Route path="/about" element={<About />} />
+//         <Route path="/contact" element={<Contact />} />
+//       </Routes>
+//     </BrowserRouter>
+//   );
+// }
+
+// export default App;
+
+
+// function Welcome(props) {
+//   return <h1>Hello {props.name}</h1>;
+// }
+
+// function App() {
+//   return <Welcome name="User" />;
+// }
+
+// export default App;
+
+// import Parent from "./Parent";
+// function Parent({ name, age }) {
+//   return (
+//    <div>
+//       <h1>Name {name}</h1>
+//       <p>Age {age}</p>
+//     </div>
+//   );
+// }
+
+
+//  function App() {
+//    return(
+    
+//       <Parent name=": Rohan Ravinder Singh Rawat " age={19} />
+    
+//   );
+
+//   }
+
+// export default App;
+
+
+// import { useState } from "react";
+
+// function App() {
+//   const [count, setCount] = useState(10);
+
+//   return (
+//     <>
+//       <h1>{count}</h1>
+
+//       <button onClick={() => setCount(count - 1)}>
+//         -
+//       </button>
+//     </>
+//   );
+// }
+
+// export default App;
+
+// i
+
+// function App() {
+
+//   let marks = 70;
+
+//   return (
+//     <>
+//       {marks >= 33 ? <h1>Pass</h1> : <h1>Fail</h1>}
+//     </>
+
+//   );
+// }
+
+// export default App;
+
+// function app() {
+//   const name = "heyy" ;
+
+
+//   const hii = () => {
+//     alert("hello" + name);
+  
+//   }
+
+// }
+
+
+// function App() {
+//   const greet = (name) => {
+//     alert(`Hello ${name}`);
+//   };
+
+//   return (
+//     <button onClick={() => greet("John")}>
+//       Greet
+//     </button>
+//   );
+// }
+
+// export default App;
+
+
+
+// import {useState} from "react";
+
+// function App()  {
+//   const [name, setName] = useState("");
+
+//   const handleChange = (event) =>  {
+//     setName(event.target.value);
+//   };
+  
+//   return (
+//     <input 
+//     type = "text"
+//     value= {name}
+//     onChange= {handleChange}
+//     />
+//   );
+// }
+
+// export default App;
+
+
+// function App()  {
+//   const greet = (name) => {
+//     alert (`Hello ${name}`);
+//   };
+
+//   return (
+//     <button onClick={()=> greet("saurav")} >
+//       Greet
+//     </button>
+//   );
+// }
+
+// export default App;
+
+
+
+// function App()  {
+//   const veggies = ["brinjal", "cauliflower", "potato"];
+  
+//   return (
+
+//     <ul>
+//       {veggies.map((veggies)=> (
+//         <li>{veggies}</li>
+//       ))
+      
+//       }
+
+//     </ul>
+//   );
+// }
+
+// export default App;
+
+
+// function App()  {
+//    const names = ["Saurav", "Luckshay", "Rabindra"];
+  
+//    return (
+
+//     <ul>
+//        {names.map((names)=> (
+//          <li>{names}</li>
+//        ))
+      
+//        }
+
+//      </ul>
+//    );
+// }
+
+// export default App;
+
+
+// function App() {
+//   const names = [
+//     {
+//       name1: "Saurav",
+//       name2: "Prem",
+//       name3: "&",
+//       name4: "Rabindra",
+//       name5: "Are Best-friends"
+//     }
+//   ];
+
+//   return(
+//    <>
+//       {names.map((person, index) => (
+//         <ul key={index}>
+
+//           <li>{person.name2}</li>
+//           <li>{person.name3}</li>
+//           <li>{person.name4}</li>
+//           <li>{person.name5}</li>
+
+//         </ul>
+
+//       ))}
+//     </>
+//   );
+// }
+
+// export default App;
+
+
+// import Navbar from "./components/Navbar";
+// import Hero from "./components/Hero";
+// import About from "./components/About";
+// import Projects from "./components/Projects";
+
+// function App() {
+//   return (
+//     <>
+//       <Navbar />
+//       <Hero />
+//       <About />
+//       <Projects />
+//     </>
+//   );
+// }
+
+// export default App;
+
+
+
+// import "./App.css";
+
+// function App() {
+//   return (
+//     <div class="container">
+
+//       <h1>Shaaping Lishhtt</h1>
+//       <div class="card">
+
+
+//         <img src="https://adn-static1.nykaa.com/nykdesignstudio-images/pub/media/catalog/product/a/d/ad22b92Nike-II9812-100_1.jpg?rnd=20200526195200&tr=w-900" alt="photu"
+//         width={250} />
+
+//         <h2>Nike Running jootaa</h2>
+
+//         <p>
+//           ~Out of budget shoes for men and women both.
+//         </p>
+
+//         <h3>₹12,999</h3>
+
+     
+//       </div>
+
+//       <div class="card">
+
+//         <img src="https://www.dotandkey.com/cdn/shop/files/PO_34ce8a4e-f1a9-4738-91ae-61c03629c69c.jpg?v=1771414406&width=700" alt="photu" width={250}/>
+
+//         <h2>Dot&Key Watermelon FaceWash
+//           620g
+//         </h2>
+
+//         <p>
+//           Ameero wala faceWash for men and women both.
+//         </p>
+
+//         <h3>₹699</h3>
+
+//       </div>
+
+//       <div class="card">
+
+//         <img src="https://alephindia.in/images/isi/rubber-hawai-chappal-is-10702-1992.webp" alt="chappal" width={250} />
+
+//         <h2>White Chappal</h2>
+
+//         <p>
+//           White beautiful chappal for Boiss
+//         </p>
+
+//       </div>
+
+//      <div class="card">
+
+//       <img src="https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_750,h_750/global/091058/01/fnd/IND/fmt/png/Leather-Plain-Bi-Fold-Wallet" alt="Wallet" width={250} />
+         
+//          <h2>Puma Wallet</h2>
+
+//          <p>
+//           Puma Wallet for Ameer Boiss
+//          </p>
+
+//      </div>
+
+//     </div>
+//   );
+// }
+
+// export default App;
+
+
+// import { useEffect } from "react";
+
+// function App()  {
+
+//   useEffect(() =>{
+//     console.log("Hello");
+//   }, []);
+
+//   return <h1>Hello react</h1>;
+// }
+
+// export default App;
+
+// import {useState} from "react";
+
+// function App() {
+//   const [name, setName] = useState("");
+
+//   return(
+//     <div>
+//       <h2>Controlled Component</h2>
+
+//       <input type="text"
+//       placeholder="Enter Your Name"
+//       value={name}
+//       onChange={(e)=> setName(e.target.value)} />
+
+//       <h3>Hello {name}</h3>
+//     </div>
+//   );
+// }
+
+// export default App;
+
+// import { useState } from "react";
+
+// function App() {
+//   const [name, setName] = useState("Saurav");
+
+//   return (
+//     <div>
+//       <h2>{name}</h2>
+
+//       <button onClick={() => setName("Brohan")}>
+//         Change Name
+//       </button>
+//     </div>
+//   );
+// }
+
+// export default App;
+
+// import { useState } from "react";
+
+// function App() {
+//   const [note, setNote] = useState("");
+
+//   return (
+//     <div>
+//       <h2>Notes App</h2>
+
+//       <input
+//         type="text"
+//         placeholder="Enter Note"
+//         value={note}
+//         onChange={(e) => setNote(e.target.value)}
+//       />
+
+//       <p>{note}</p>
+//     </div>
+//   );
+// }
+
+// export default App;
+
+
+// function App()  {
+//      const [users, setUsers] = useState([]);
+
+//      useEffect(() =>  {
+//       fetch('https://jsonplaceholder.typicode.com/todos/1')
+//       .then(response => response.json())
+//       .then(json => console.log(json));
+//      }, []);
+
+//      return(
+//       <div>
+//         <h2>User List</h2>
+
+//         {users.map((user) => (
+          
+//         <p key = {user.id}> {user.name} </p>
+//         ))}
+//       </div>
+//      );
+
+// }
+
+// export default App;  
+
+
+
+// function App() {
+//   const [users, setUsers] = useState([]);
+
+//   useEffect(() => {
+//     fetch("https://jsonplaceholder.typicode.com/users")
+//       .then(response => response.json())
+//       .then(data => setUsers(data));
+//   }, []);
+
+//   return (
+//     <div>
+//       <h2>User List</h2>
+
+//       {users.map((user) => (
+//         <p key={user.id}>{user.name}</p>
+//       ))}
+//     </div>
+//   );
+// }
+
+// export default App;  
+
+
+// import { useState, useEffect } from "react";
+
+// function App() {
+//   const [users, setUsers] = useState([]);
+
+//   useEffect(() => {
+//     fetch("https://jsonplaceholder.typicode.com/users")
+//       .then((response) => response.json())
+//       .then((data) => setUsers(data));
+//   }, []);
+
+//   return (
+//     <div>
+//       <h2>User List</h2>
+
+//       {users.map((user) => (
+//         <p key={user.id}>{user.name}</p>
+//       ))}
+//     </div>
+//   );
+// }
+
+// export default App;
+
+
+// import "./App.css";
+// import Collection from "./Collection";
+
+// function App() {
+//   return (
+//      <div>
+      
+//         <Collection/>
+        
+//    </div>
+//   );
+
+// }
+
+// export default App;
+
+
+
+// import { useState, useEffect } from "react";
+// import "./App.css";
+
+// function App() {
+//   const [products, setProducts] = useState([]);
+
+//   useEffect(() => {
+//     fetch("https://fakestoreapi.com/products")
+//       .then((response) => response.json())
+//       .then((data) => setProducts(data));
+//   }, []);
+
+//   return (
+//     <div className="container">
+//       <h1>Product Catalog</h1>
+
+//       <div className="cards">
+//         {products.map((product) => (
+//           <div className="card" key={product.id}>
+
+//             <img src={product.image} alt={product.title} />
+
+//             <h3>{product.title}</h3>
+
+//             <p className="price">${product.price}</p>
+
+//             <p>{product.category}</p>
+
+//           </div>
+//         ))}
+//       </div>
+//     </div>
+//   );
+// }
+
+// export default App;
+
+// import { useState } from "react";
+
+// function App() {
+//   const [loading, setLoading] = useState(false);
+
+//   const handleClick = () => {
+//     setLoading(true);
+
+//     setTimeout(() => {
+//       setLoading(false);
+//     }, 3000);
+//   };
+
+//   return (
+//     <div>
+//       <button onClick={handleClick}>
+//         {loading ? "Loading..." : "Submit"}
+//       </button>
+//     </div>
+//   );
+// }
+
+// export default App;
+
+
+// function App() {
+//   return (
+
+
+//     
+      
+//  <div>
+//       <h2>Choose your hobbies</h2>
+
+//       <input type="radio" /> Reading
+//       <br />
+
+//       <input type="checkbox" /> Music
+//       <br />
+
+//       <input type="checkbox" /> Gaming
+//     </div>
+    
+//   );
+
+// }
+
+// export default App; 
+
+// function App() {
+//   return (
+//     <div>
+//       <h2>Choose your hobbies</h2>
+
+//       <select>
+//         <option>Reading</option>
+//         <option>Mujic</option>
+//         <option>Gaming</option>
+//       </select>
+//     </div>
+//   );
+// }
+
+// export default App;
+
+// import axios from "axios";
+
+// function App() {
+//   axios.get("https://jsonplaceholder.typicode.com/users")
+//     .then((response) => {
+//       console.log(response.data);
+//     });
+
+//   return (
+//     <div>
+//       <h2>Axios Example</h2>
+//     </div>
+//   );
+// }
+
+// export default App; 
+
+
+// 
+
+import { useEffect, useState } from "react";
+import "./App.css";
+import ProductCard from "./components/ProductCard";
+
+function App() {
+  const [products, setProducts] = useState([]);
+  const [selectedProduct, setSelectedProduct] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    fetch("https://dummyjson.com/products")
+      .then((response) => response.json())
+      .then((data) => {
+        setProducts(data.products);
+        setLoading(false);
+      })
+      .catch((error) => {
+        console.log(error);
+        setLoading(false);
+      });
+  }, []);
+
+  return (
+    <div className="app">
+
+      <h1>My E-Commerce Store</h1>
+
+      {loading && <p className="loading">Loading Products...</p>}
+
+      <div className="products">
+        {products.map((product) => (
+          <ProductCard
+            key={product.id}
+            name={product.title}
+            price={product.price}
+            image={product.thumbnail}
+            onBuy={() => setSelectedProduct(product)}
+          />
+        ))}
+      </div>
+
+      {selectedProduct && (
+        <div className="details">
+
+          <button
+            className="close-btn"
+            onClick={() => setSelectedProduct(null)}
+          >
+            X
+          </button>
+
+          <img
+            src={selectedProduct.thumbnail}
+            alt={selectedProduct.title}
+          />
+
+          <div className="details-content">
+            <h2>{selectedProduct.title}</h2>
+
+            <p className="description">
+              {selectedProduct.description}
+            </p>
+
+            <p>
+              <b>Price:</b> ${selectedProduct.price}
+            </p>
+
+            <p>
+              <b>Brand:</b> {selectedProduct.brand}
+            </p>
+
+            <p>
+              <b>Category:</b> {selectedProduct.category}
+            </p>
+
+            <p>
+              <b>Rating:</b> ⭐ {selectedProduct.rating}
+            </p>
+
+            <button
+              className="cart-btn"
+              onClick={() => alert("Product added to cart!")}
+            >
+              Add to Cart
+            </button>
+          </div>
+
+        </div>
+      )}
+
+    </div>
+  );
+}
+
+export default App;
