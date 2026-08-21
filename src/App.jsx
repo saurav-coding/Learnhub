@@ -690,95 +690,349 @@
 
 // 
 
+// import { useEffect, useState } from "react";
+// import "./App.css";
+// import ProductCard from "./components/ProductCard";
+
+// function App() {
+//   const [products, setProducts] = useState([]);
+//   const [selectedProduct, setSelectedProduct] = useState(null);
+//   const [loading, setLoading] = useState(true);
+
+//   useEffect(() => {
+//     fetch("https://dummyjson.com/products")
+//       .then((response) => response.json())
+//       .then((data) => {
+//         setProducts(data.products);
+//         setLoading(false);
+//       })
+//       .catch((error) => {
+//         console.log(error);
+//         setLoading(false);
+//       });
+//   }, []);
+
+//   return (
+//     <div className="app">
+
+//       <h1>My E-Commerce Store</h1>
+
+//       {loading && <p className="loading">Loading Products...</p>}
+
+//       <div className="products">
+//         {products.map((product) => (
+//           <ProductCard
+//             key={product.id}
+//             name={product.title}
+//             price={product.price}
+//             image={product.thumbnail}
+//             onBuy={() => setSelectedProduct(product)}
+//           />
+//         ))}
+//       </div>
+
+//       {selectedProduct && (
+//         <div className="details">
+
+//           <button
+//             className="close-btn"
+//             onClick={() => setSelectedProduct(null)}
+//           >
+//             X
+//           </button>
+
+//           <img
+//             src={selectedProduct.thumbnail}
+//             alt={selectedProduct.title}
+//           />
+
+//           <div className="details-content">
+//             <h2>{selectedProduct.title}</h2>
+
+//             <p className="description">
+//               {selectedProduct.description}
+//             </p>
+
+//             <p>
+//               <b>Price:</b> ${selectedProduct.price}
+//             </p>
+
+//             <p>
+//               <b>Brand:</b> {selectedProduct.brand}
+//             </p>
+
+//             <p>
+//               <b>Category:</b> {selectedProduct.category}
+//             </p>
+
+//             <p>
+//               <b>Rating:</b> ⭐ {selectedProduct.rating}
+//             </p>
+
+//             <button
+//               className="cart-btn"
+//               onClick={() => alert("Product added to cart!")}
+//             >
+//               Add to Cart
+//             </button>
+//           </div>
+
+//         </div>
+//       )}
+
+//     </div>
+//   );
+// }
+
+// export default App;
+
+
 import { useEffect, useState } from "react";
 import "./App.css";
-import ProductCard from "./components/ProductCard";
 
 function App() {
-  const [products, setProducts] = useState([]);
-  const [selectedProduct, setSelectedProduct] = useState(null);
+  const [movies, setMovies] = useState([]);
+  const [search, setSearch] = useState("");
+  const [genre, setGenre] = useState("All");
+  const [selectedMovie, setSelectedMovie] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
   useEffect(() => {
-    fetch("https://dummyjson.com/products")
-      .then((response) => response.json())
+    fetch("https://api.tvmaze.com/shows")
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error("Failed to fetch movies");
+        }
+
+        return response.json();
+      })
       .then((data) => {
-        setProducts(data.products);
+        setMovies(data);
         setLoading(false);
       })
-      .catch((error) => {
-        console.log(error);
+      .catch(() => {
+        setError("Something went wrong. Please try again.");
         setLoading(false);
       });
   }, []);
 
+  const genres = [
+    "All",
+    ...new Set(movies.flatMap((movie) => movie.genres)),
+  ];
+
+  const filteredMovies = movies.filter((movie) => {
+    const matchesSearch = movie.name
+      .toLowerCase()
+      .includes(search.toLowerCase());
+
+    const matchesGenre =
+      genre === "All" || movie.genres.includes(genre);
+
+    return matchesSearch && matchesGenre;
+  });
+
+  if (loading) {
+    return (
+      <div className="loading-screen">
+        <div className="loader"></div>
+        <h2>Loading Movies...</h2>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="error-screen">
+        <h2>❌ {error}</h2>
+        <button onClick={() => window.location.reload()}>
+          Try Again
+        </button>
+      </div>
+    );
+  }
+
   return (
     <div className="app">
 
-      <h1>My E-Commerce Store</h1>
+      {/* NAVBAR */}
+      <nav className="navbar">
+        <div className="logo">
+          🎬 <span>MovieExplorer</span>
+        </div>
 
-      {loading && <p className="loading">Loading Products...</p>}
+        <p>Discover your next favorite show</p>
+      </nav>
 
-      <div className="products">
-        {products.map((product) => (
-          <ProductCard
-            key={product.id}
-            name={product.title}
-            price={product.price}
-            image={product.thumbnail}
-            onBuy={() => setSelectedProduct(product)}
-          />
-        ))}
+      {/* HERO */}
+      <section className="hero">
+        <div>
+          <h1>Explore Amazing Movies & Shows</h1>
+
+          <p>
+            Search through hundreds of movies and discover
+            something new to watch.
+          </p>
+
+          <div className="search-box">
+            🔍
+            <input
+              type="text"
+              placeholder="Search movies..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* FILTER */}
+      <div className="filter-section">
+        <h2>Browse Movies</h2>
+
+        <div className="genres">
+          {genres.slice(0, 10).map((item) => (
+            <button
+              key={item}
+              className={genre === item ? "active" : ""}
+              onClick={() => setGenre(item)}
+            >
+              {item}
+            </button>
+          ))}
+        </div>
       </div>
 
-      {selectedProduct && (
-        <div className="details">
+      {/* MOVIES */}
+      <main className="movie-container">
 
-          <button
-            className="close-btn"
-            onClick={() => setSelectedProduct(null)}
+        {filteredMovies.length === 0 ? (
+          <div className="no-results">
+            <h2>😕 No movies found</h2>
+            <p>Try another search or genre.</p>
+          </div>
+        ) : (
+          filteredMovies.map((movie) => (
+            <div
+              className="movie-card"
+              key={movie.id}
+              onClick={() => setSelectedMovie(movie)}
+            >
+              <div className="poster">
+                <img
+                  src={
+                    movie.image
+                      ? movie.image.original
+                      : "https://via.placeholder.com/300x400"
+                  }
+                  alt={movie.name}
+                />
+
+                <div className="rating">
+                  ⭐ {movie.rating.average || "N/A"}
+                </div>
+              </div>
+
+              <div className="movie-info">
+                <h3>{movie.name}</h3>
+
+                <p>
+                  {movie.genres.length > 0
+                    ? movie.genres.slice(0, 2).join(" • ")
+                    : "Unknown Genre"}
+                </p>
+
+                <button>View Details →</button>
+              </div>
+            </div>
+          ))
+        )}
+
+      </main>
+
+      {/* DETAILS MODAL */}
+      {selectedMovie && (
+        <div
+          className="modal"
+          onClick={() => setSelectedMovie(null)}
+        >
+          <div
+            className="modal-content"
+            onClick={(e) => e.stopPropagation()}
           >
-            X
-          </button>
-
-          <img
-            src={selectedProduct.thumbnail}
-            alt={selectedProduct.title}
-          />
-
-          <div className="details-content">
-            <h2>{selectedProduct.title}</h2>
-
-            <p className="description">
-              {selectedProduct.description}
-            </p>
-
-            <p>
-              <b>Price:</b> ${selectedProduct.price}
-            </p>
-
-            <p>
-              <b>Brand:</b> {selectedProduct.brand}
-            </p>
-
-            <p>
-              <b>Category:</b> {selectedProduct.category}
-            </p>
-
-            <p>
-              <b>Rating:</b> ⭐ {selectedProduct.rating}
-            </p>
 
             <button
-              className="cart-btn"
-              onClick={() => alert("Product added to cart!")}
+              className="close-btn"
+              onClick={() => setSelectedMovie(null)}
             >
-              Add to Cart
+              ✕
             </button>
-          </div>
 
+            <div className="details">
+
+              <img
+                src={
+                  selectedMovie.image
+                    ? selectedMovie.image.original
+                    : "https://via.placeholder.com/300x400"
+                }
+                alt={selectedMovie.name}
+              />
+
+              <div className="details-info">
+
+                <h1>{selectedMovie.name}</h1>
+
+                <div className="details-meta">
+                  <span>
+                    ⭐ {selectedMovie.rating.average || "N/A"}
+                  </span>
+
+                  <span>
+                    📅 {selectedMovie.premiered || "N/A"}
+                  </span>
+                </div>
+
+                <p className="genres-text">
+                  {selectedMovie.genres.length > 0
+                    ? selectedMovie.genres.join(" • ")
+                    : "No genres available"}
+                </p>
+
+                <div
+                  className="summary"
+                  dangerouslySetInnerHTML={{
+                    __html:
+                      selectedMovie.summary ||
+                      "No summary available.",
+                  }}
+                />
+
+                {selectedMovie.officialSite && (
+                  <a
+                    href={selectedMovie.officialSite}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    <button className="official-btn">
+                      Visit Official Website ↗
+                    </button>
+                  </a>
+                )}
+
+              </div>
+            </div>
+          </div>
         </div>
       )}
+
+      {/* FOOTER */}
+      <footer>
+        <h3>🎬 MovieExplorer</h3>
+        <p>Built with React & TVMaze API</p>
+        <p>© 2026 MovieExplorer</p>
+      </footer>
 
     </div>
   );
