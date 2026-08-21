@@ -1041,45 +1041,297 @@
 // export default App;
 
 
+// import { useState } from "react";
+// import "./App.css";
+
+// function App() {
+//   const [workouts, setWorkouts] = useState([
+//     {
+//       id: 1,
+//       name: "Push Ups",
+//       sets: 3,
+//       reps: 15,
+//       level: "Beginner",
+//     },
+//     {
+//       id: 2,
+//       name: "Squats",
+//       sets: 3,
+//       reps: 20,
+//       level: "Beginner",
+//     },
+//     {
+//       id: 3,
+//       name: "Plank",
+//       sets: 3,
+//       reps: 30,
+//       level: "Easy",
+//     },
+//   ]);
+
+//   const [completed, setCompleted] = useState([]);
+
+//   const completeWorkout = (id) => {
+//     if (!completed.includes(id)) {
+//       setCompleted([...completed, id]);
+//     }
+//   };
+
+//   const deleteWorkout = (id) => {
+//     setWorkouts(workouts.filter((workout) => workout.id !== id));
+//     setCompleted(completed.filter((item) => item !== id));
+//   };
+
+//   return (
+//     <div className="app">
+
+//       {/* Navbar */}
+//       <nav className="navbar">
+//         <h2>FitTrack</h2>
+
+//         <div className="nav-links">
+//           <a href="#home">Home</a>
+//           <a href="#workouts">Workouts</a>
+//           <a href="#progress">Progress</a>
+//         </div>
+//       </nav>
+
+//       {/* Hero */}
+//       <section className="hero" id="home">
+//         <div>
+//           <p className="small-title">YOUR FITNESS JOURNEY</p>
+
+//           <h1>
+//             Build a stronger
+//             <span> version of yourself.</span>
+//           </h1>
+
+//           <p>
+//             Track your workouts, stay consistent and reach your fitness goals.
+//           </p>
+
+//           <a href="#workouts">
+//             <button>Start Workout</button>
+//           </a>
+//         </div>
+
+//         <div className="hero-box">
+//           💪
+//         </div>
+//       </section>
+
+//       {/* Stats */}
+//       <section className="stats">
+
+//         <div className="stat-card">
+//           <h3>{workouts.length}</h3>
+//           <p>Workouts</p>
+//         </div>
+
+//         <div className="stat-card">
+//           <h3>{completed.length}</h3>
+//           <p>Completed</p>
+//         </div>
+
+//         <div className="stat-card">
+//           <h3>320</h3>
+//           <p>Calories</p>
+//         </div>
+
+//         <div className="stat-card">
+//           <h3>5</h3>
+//           <p>Day Streak</p>
+//         </div>
+
+//       </section>
+
+//       {/* Workouts */}
+//       <section className="workouts" id="workouts">
+
+//         <div className="section-heading">
+//           <div>
+//             <p className="small-title">TODAY'S PLAN</p>
+//             <h2>My Workouts</h2>
+//           </div>
+
+//           <span>
+//             {completed.length}/{workouts.length} Completed
+//           </span>
+//         </div>
+
+//         <div className="workout-container">
+
+//           {workouts.map((workout) => (
+
+//             <div className="workout-card" key={workout.id}>
+
+//               <div className="workout-icon">
+//                 🏋️
+//               </div>
+
+//               <div className="workout-info">
+
+//                 <h3>{workout.name}</h3>
+
+//                 <p>
+//                   {workout.sets} Sets × {workout.reps} Reps
+//                 </p>
+
+//                 <small>{workout.level}</small>
+
+//               </div>
+
+//               <div className="workout-buttons">
+
+//                 <button
+//                   className="complete-btn"
+//                   onClick={() => completeWorkout(workout.id)}
+//                 >
+//                   {completed.includes(workout.id)
+//                     ? "Completed"
+//                     : "Complete"}
+//                 </button>
+
+//                 <button
+//                   className="delete-btn"
+//                   onClick={() => deleteWorkout(workout.id)}
+//                 >
+//                   Delete
+//                 </button>
+
+//               </div>
+
+//             </div>
+
+//           ))}
+
+//         </div>
+
+//       </section>
+
+//       {/* Progress */}
+//       <section className="progress" id="progress">
+
+//         <p className="small-title">YOUR PROGRESS</p>
+
+//         <h2>Weekly Progress</h2>
+
+//         <div className="progress-box">
+
+//           <div className="progress-info">
+//             <span>Workouts completed</span>
+//             <strong>
+//               {completed.length}/{workouts.length}
+//             </strong>
+//           </div>
+
+//           <div className="progress-bar">
+//             <div
+//               style={{
+//                 width:
+//                   workouts.length === 0
+//                     ? "0%"
+//                     : `${(completed.length / workouts.length) * 100}%`,
+//               }}
+//             ></div>
+//           </div>
+
+//         </div>
+
+//       </section>
+
+//       <footer>
+//         <p>© 2026 FitTrack | Stay Consistent 💪</p>
+//       </footer>
+
+//     </div>
+//   );
+// }
+
+// export default App;
+
 import { useState } from "react";
 import "./App.css";
 
 function App() {
-  const [workouts, setWorkouts] = useState([
+  const courses = [
     {
       id: 1,
-      name: "Push Ups",
-      sets: 3,
-      reps: 15,
+      title: "Complete JavaScript Course",
+      category: "Programming",
+      instructor: "John Smith",
+      lessons: 24,
       level: "Beginner",
+      icon: "💻",
     },
     {
       id: 2,
-      name: "Squats",
-      sets: 3,
-      reps: 20,
+      title: "React for Beginners",
+      category: "Programming",
+      instructor: "Sarah Wilson",
+      lessons: 18,
       level: "Beginner",
+      icon: "⚛️",
     },
     {
       id: 3,
-      name: "Plank",
-      sets: 3,
-      reps: 30,
-      level: "Easy",
+      title: "UI/UX Design Basics",
+      category: "Design",
+      instructor: "Alex Brown",
+      lessons: 15,
+      level: "Beginner",
+      icon: "🎨",
     },
-  ]);
+    {
+      id: 4,
+      title: "Digital Marketing",
+      category: "Marketing",
+      instructor: "Mike Johnson",
+      lessons: 20,
+      level: "Intermediate",
+      icon: "📱",
+    },
+    {
+      id: 5,
+      title: "Python Programming",
+      category: "Programming",
+      instructor: "David Lee",
+      lessons: 30,
+      level: "Beginner",
+      icon: "🐍",
+    },
+    {
+      id: 6,
+      title: "Graphic Design",
+      category: "Design",
+      instructor: "Emma Davis",
+      lessons: 12,
+      level: "Beginner",
+      icon: "🖌️",
+    },
+  ];
 
-  const [completed, setCompleted] = useState([]);
+  const [search, setSearch] = useState("");
+  const [category, setCategory] = useState("All");
+  const [enrolled, setEnrolled] = useState([]);
 
-  const completeWorkout = (id) => {
-    if (!completed.includes(id)) {
-      setCompleted([...completed, id]);
+  const categories = ["All", "Programming", "Design", "Marketing"];
+
+  const filteredCourses = courses.filter((course) => {
+    const matchesSearch = course.title
+      .toLowerCase()
+      .includes(search.toLowerCase());
+
+    const matchesCategory =
+      category === "All" || course.category === category;
+
+    return matchesSearch && matchesCategory;
+  });
+
+  const enrollCourse = (id) => {
+    if (!enrolled.includes(id)) {
+      setEnrolled([...enrolled, id]);
     }
-  };
-
-  const deleteWorkout = (id) => {
-    setWorkouts(workouts.filter((workout) => workout.id !== id));
-    setCompleted(completed.filter((item) => item !== id));
   };
 
   return (
@@ -1087,161 +1339,199 @@ function App() {
 
       {/* Navbar */}
       <nav className="navbar">
-        <h2>FitTrack</h2>
+        <h2>LearnHub</h2>
 
         <div className="nav-links">
           <a href="#home">Home</a>
-          <a href="#workouts">Workouts</a>
-          <a href="#progress">Progress</a>
+          <a href="#courses">Courses</a>
+          <a href="#about">About</a>
         </div>
+
+        <button className="login-btn">Login</button>
       </nav>
 
       {/* Hero */}
       <section className="hero" id="home">
-        <div>
-          <p className="small-title">YOUR FITNESS JOURNEY</p>
+        <div className="hero-content">
+          <p className="small-title">LEARN. GROW. SUCCEED.</p>
 
           <h1>
-            Build a stronger
-            <span> version of yourself.</span>
+            Learn new skills.
+            <span> Build your future.</span>
           </h1>
 
           <p>
-            Track your workouts, stay consistent and reach your fitness goals.
+            Explore practical courses and learn skills that can help
+            you grow in your career.
           </p>
 
-          <a href="#workouts">
-            <button>Start Workout</button>
+          <a href="#courses">
+            <button className="hero-btn">Explore Courses</button>
           </a>
         </div>
 
-        <div className="hero-box">
-          💪
+        <div className="hero-card">
+          <div>📚</div>
+          <h3>Start Learning Today</h3>
+          <p>Learn at your own pace.</p>
         </div>
       </section>
 
       {/* Stats */}
       <section className="stats">
 
-        <div className="stat-card">
-          <h3>{workouts.length}</h3>
-          <p>Workouts</p>
+        <div className="stat">
+          <h2>50+</h2>
+          <p>Courses</p>
         </div>
 
-        <div className="stat-card">
-          <h3>{completed.length}</h3>
-          <p>Completed</p>
+        <div className="stat">
+          <h2>10K+</h2>
+          <p>Students</p>
         </div>
 
-        <div className="stat-card">
-          <h3>320</h3>
-          <p>Calories</p>
+        <div className="stat">
+          <h2>20+</h2>
+          <p>Instructors</p>
         </div>
 
-        <div className="stat-card">
-          <h3>5</h3>
-          <p>Day Streak</p>
+        <div className="stat">
+          <h2>4.8</h2>
+          <p>Average Rating</p>
         </div>
 
       </section>
 
-      {/* Workouts */}
-      <section className="workouts" id="workouts">
+      {/* Courses */}
+      <section className="courses-section" id="courses">
 
-        <div className="section-heading">
-          <div>
-            <p className="small-title">TODAY'S PLAN</p>
-            <h2>My Workouts</h2>
-          </div>
-
-          <span>
-            {completed.length}/{workouts.length} Completed
-          </span>
+        <div className="section-title">
+          <p className="small-title">EXPLORE COURSES</p>
+          <h2>Popular Courses</h2>
         </div>
 
-        <div className="workout-container">
+        {/* Search */}
+        <div className="search-box">
+          <input
+            type="text"
+            placeholder="Search courses..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
+        </div>
 
-          {workouts.map((workout) => (
-
-            <div className="workout-card" key={workout.id}>
-
-              <div className="workout-icon">
-                🏋️
-              </div>
-
-              <div className="workout-info">
-
-                <h3>{workout.name}</h3>
-
-                <p>
-                  {workout.sets} Sets × {workout.reps} Reps
-                </p>
-
-                <small>{workout.level}</small>
-
-              </div>
-
-              <div className="workout-buttons">
-
-                <button
-                  className="complete-btn"
-                  onClick={() => completeWorkout(workout.id)}
-                >
-                  {completed.includes(workout.id)
-                    ? "Completed"
-                    : "Complete"}
-                </button>
-
-                <button
-                  className="delete-btn"
-                  onClick={() => deleteWorkout(workout.id)}
-                >
-                  Delete
-                </button>
-
-              </div>
-
-            </div>
-
+        {/* Categories */}
+        <div className="categories">
+          {categories.map((item) => (
+            <button
+              key={item}
+              className={category === item ? "active" : ""}
+              onClick={() => setCategory(item)}
+            >
+              {item}
+            </button>
           ))}
+        </div>
+
+        {/* Course Cards */}
+        <div className="course-container">
+
+          {filteredCourses.length > 0 ? (
+            filteredCourses.map((course) => (
+
+              <div className="course-card" key={course.id}>
+
+                <div className="course-image">
+                  {course.icon}
+                </div>
+
+                <div className="course-content">
+
+                  <span className="course-category">
+                    {course.category}
+                  </span>
+
+                  <h3>{course.title}</h3>
+
+                  <p className="instructor">
+                    By {course.instructor}
+                  </p>
+
+                  <div className="course-info">
+                    <span>📖 {course.lessons} Lessons</span>
+                    <span>⭐ 4.8</span>
+                  </div>
+
+                  <div className="course-bottom">
+
+                    <span>{course.level}</span>
+
+                    <button
+                      onClick={() => enrollCourse(course.id)}
+                      className={
+                        enrolled.includes(course.id)
+                          ? "enrolled"
+                          : ""
+                      }
+                    >
+                      {enrolled.includes(course.id)
+                        ? "Enrolled"
+                        : "Enroll"}
+                    </button>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+            ))
+          ) : (
+            <p className="no-course">
+              No courses found.
+            </p>
+          )}
 
         </div>
 
       </section>
 
-      {/* Progress */}
-      <section className="progress" id="progress">
+      {/* Learning Progress */}
+      <section className="progress-section">
 
-        <p className="small-title">YOUR PROGRESS</p>
+        <div>
+          <p className="small-title">MY LEARNING</p>
+          <h2>Keep Learning</h2>
+          <p>
+            You have enrolled in {enrolled.length} course
+            {enrolled.length !== 1 ? "s" : ""}.
+          </p>
+        </div>
 
-        <h2>Weekly Progress</h2>
-
-        <div className="progress-box">
-
-          <div className="progress-info">
-            <span>Workouts completed</span>
-            <strong>
-              {completed.length}/{workouts.length}
-            </strong>
-          </div>
-
-          <div className="progress-bar">
-            <div
-              style={{
-                width:
-                  workouts.length === 0
-                    ? "0%"
-                    : `${(completed.length / workouts.length) * 100}%`,
-              }}
-            ></div>
-          </div>
-
+        <div className="progress-circle">
+          {enrolled.length}
         </div>
 
       </section>
 
+      {/* About */}
+      <section className="about" id="about">
+
+        <p className="small-title">WHY LEARNHUB?</p>
+
+        <h2>Learn skills that matter.</h2>
+
+        <p>
+          LearnHub makes online learning simple. Choose a course,
+          enroll and learn at your own pace.
+        </p>
+
+      </section>
+
+      {/* Footer */}
       <footer>
-        <p>© 2026 FitTrack | Stay Consistent 💪</p>
+        <h3>LearnHub</h3>
+        <p>Learn today. Grow tomorrow.</p>
       </footer>
 
     </div>
