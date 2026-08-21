@@ -787,251 +787,461 @@
 // export default App;
 
 
-import { useEffect, useState } from "react";
+// import { useEffect, useState } from "react";
+// import "./App.css";
+
+// function App() {
+//   const [movies, setMovies] = useState([]);
+//   const [search, setSearch] = useState("");
+//   const [genre, setGenre] = useState("All");
+//   const [selectedMovie, setSelectedMovie] = useState(null);
+//   const [loading, setLoading] = useState(true);
+//   const [error, setError] = useState("");
+
+//   useEffect(() => {
+//     fetch("https://api.tvmaze.com/shows")
+//       .then((response) => {
+//         if (!response.ok) {
+//           throw new Error("Failed to fetch movies");
+//         }
+
+//         return response.json();
+//       })
+//       .then((data) => {
+//         setMovies(data);
+//         setLoading(false);
+//       })
+//       .catch(() => {
+//         setError("Something went wrong. Please try again.");
+//         setLoading(false);
+//       });
+//   }, []);
+
+//   const genres = [
+//     "All",
+//     ...new Set(movies.flatMap((movie) => movie.genres)),
+//   ];
+
+//   const filteredMovies = movies.filter((movie) => {
+//     const matchesSearch = movie.name
+//       .toLowerCase()
+//       .includes(search.toLowerCase());
+
+//     const matchesGenre =
+//       genre === "All" || movie.genres.includes(genre);
+
+//     return matchesSearch && matchesGenre;
+//   });
+
+//   if (loading) {
+//     return (
+//       <div className="loading-screen">
+//         <div className="loader"></div>
+//         <h2>Loading Movies...</h2>
+//       </div>
+//     );
+//   }
+
+//   if (error) {
+//     return (
+//       <div className="error-screen">
+//         <h2>❌ {error}</h2>
+//         <button onClick={() => window.location.reload()}>
+//           Try Again
+//         </button>
+//       </div>
+//     );
+//   }
+
+//   return (
+//     <div className="app">
+
+//       {/* NAVBAR */}
+//       <nav className="navbar">
+//         <div className="logo">
+//           🎬 <span>MovieExplorer</span>
+//         </div>
+
+//         <p>Discover your next favorite show</p>
+//       </nav>
+
+//       {/* HERO */}
+//       <section className="hero">
+//         <div>
+//           <h1>Explore Amazing Movies & Shows</h1>
+
+//           <p>
+//             Search through hundreds of movies and discover
+//             something new to watch.
+//           </p>
+
+//           <div className="search-box">
+//             🔍
+//             <input
+//               type="text"
+//               placeholder="Search movies..."
+//               value={search}
+//               onChange={(e) => setSearch(e.target.value)}
+//             />
+//           </div>
+//         </div>
+//       </section>
+
+//       {/* FILTER */}
+//       <div className="filter-section">
+//         <h2>Browse Movies</h2>
+
+//         <div className="genres">
+//           {genres.slice(0, 10).map((item) => (
+//             <button
+//               key={item}
+//               className={genre === item ? "active" : ""}
+//               onClick={() => setGenre(item)}
+//             >
+//               {item}
+//             </button>
+//           ))}
+//         </div>
+//       </div>
+
+//       {/* MOVIES */}
+//       <main className="movie-container">
+
+//         {filteredMovies.length === 0 ? (
+//           <div className="no-results">
+//             <h2>😕 No movies found</h2>
+//             <p>Try another search or genre.</p>
+//           </div>
+//         ) : (
+//           filteredMovies.map((movie) => (
+//             <div
+//               className="movie-card"
+//               key={movie.id}
+//               onClick={() => setSelectedMovie(movie)}
+//             >
+//               <div className="poster">
+//                 <img
+//                   src={
+//                     movie.image
+//                       ? movie.image.original
+//                       : "https://via.placeholder.com/300x400"
+//                   }
+//                   alt={movie.name}
+//                 />
+
+//                 <div className="rating">
+//                   ⭐ {movie.rating.average || "N/A"}
+//                 </div>
+//               </div>
+
+//               <div className="movie-info">
+//                 <h3>{movie.name}</h3>
+
+//                 <p>
+//                   {movie.genres.length > 0
+//                     ? movie.genres.slice(0, 2).join(" • ")
+//                     : "Unknown Genre"}
+//                 </p>
+
+//                 <button>View Details →</button>
+//               </div>
+//             </div>
+//           ))
+//         )}
+
+//       </main>
+
+//       {/* DETAILS MODAL */}
+//       {selectedMovie && (
+//         <div
+//           className="modal"
+//           onClick={() => setSelectedMovie(null)}
+//         >
+//           <div
+//             className="modal-content"
+//             onClick={(e) => e.stopPropagation()}
+//           >
+
+//             <button
+//               className="close-btn"
+//               onClick={() => setSelectedMovie(null)}
+//             >
+//               ✕
+//             </button>
+
+//             <div className="details">
+
+//               <img
+//                 src={
+//                   selectedMovie.image
+//                     ? selectedMovie.image.original
+//                     : "https://via.placeholder.com/300x400"
+//                 }
+//                 alt={selectedMovie.name}
+//               />
+
+//               <div className="details-info">
+
+//                 <h1>{selectedMovie.name}</h1>
+
+//                 <div className="details-meta">
+//                   <span>
+//                     ⭐ {selectedMovie.rating.average || "N/A"}
+//                   </span>
+
+//                   <span>
+//                     📅 {selectedMovie.premiered || "N/A"}
+//                   </span>
+//                 </div>
+
+//                 <p className="genres-text">
+//                   {selectedMovie.genres.length > 0
+//                     ? selectedMovie.genres.join(" • ")
+//                     : "No genres available"}
+//                 </p>
+
+//                 <div
+//                   className="summary"
+//                   dangerouslySetInnerHTML={{
+//                     __html:
+//                       selectedMovie.summary ||
+//                       "No summary available.",
+//                   }}
+//                 />
+
+//                 {selectedMovie.officialSite && (
+//                   <a
+//                     href={selectedMovie.officialSite}
+//                     target="_blank"
+//                     rel="noreferrer"
+//                   >
+//                     <button className="official-btn">
+//                       Visit Official Website ↗
+//                     </button>
+//                   </a>
+//                 )}
+
+//               </div>
+//             </div>
+//           </div>
+//         </div>
+//       )}
+
+//       {/* FOOTER */}
+//       <footer>
+//         <h3>🎬 MovieExplorer</h3>
+//         <p>Built with React & TVMaze API</p>
+//         <p>© 2026 MovieExplorer</p>
+//       </footer>
+
+//     </div>
+//   );
+// }
+
+// export default App;
+
+
+import { useState } from "react";
 import "./App.css";
 
 function App() {
-  const [movies, setMovies] = useState([]);
-  const [search, setSearch] = useState("");
-  const [genre, setGenre] = useState("All");
-  const [selectedMovie, setSelectedMovie] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
+  const [workouts, setWorkouts] = useState([
+    {
+      id: 1,
+      name: "Push Ups",
+      sets: 3,
+      reps: 15,
+      level: "Beginner",
+    },
+    {
+      id: 2,
+      name: "Squats",
+      sets: 3,
+      reps: 20,
+      level: "Beginner",
+    },
+    {
+      id: 3,
+      name: "Plank",
+      sets: 3,
+      reps: 30,
+      level: "Easy",
+    },
+  ]);
 
-  useEffect(() => {
-    fetch("https://api.tvmaze.com/shows")
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error("Failed to fetch movies");
-        }
+  const [completed, setCompleted] = useState([]);
 
-        return response.json();
-      })
-      .then((data) => {
-        setMovies(data);
-        setLoading(false);
-      })
-      .catch(() => {
-        setError("Something went wrong. Please try again.");
-        setLoading(false);
-      });
-  }, []);
+  const completeWorkout = (id) => {
+    if (!completed.includes(id)) {
+      setCompleted([...completed, id]);
+    }
+  };
 
-  const genres = [
-    "All",
-    ...new Set(movies.flatMap((movie) => movie.genres)),
-  ];
-
-  const filteredMovies = movies.filter((movie) => {
-    const matchesSearch = movie.name
-      .toLowerCase()
-      .includes(search.toLowerCase());
-
-    const matchesGenre =
-      genre === "All" || movie.genres.includes(genre);
-
-    return matchesSearch && matchesGenre;
-  });
-
-  if (loading) {
-    return (
-      <div className="loading-screen">
-        <div className="loader"></div>
-        <h2>Loading Movies...</h2>
-      </div>
-    );
-  }
-
-  if (error) {
-    return (
-      <div className="error-screen">
-        <h2>❌ {error}</h2>
-        <button onClick={() => window.location.reload()}>
-          Try Again
-        </button>
-      </div>
-    );
-  }
+  const deleteWorkout = (id) => {
+    setWorkouts(workouts.filter((workout) => workout.id !== id));
+    setCompleted(completed.filter((item) => item !== id));
+  };
 
   return (
     <div className="app">
 
-      {/* NAVBAR */}
+      {/* Navbar */}
       <nav className="navbar">
-        <div className="logo">
-          🎬 <span>MovieExplorer</span>
-        </div>
+        <h2>FitTrack</h2>
 
-        <p>Discover your next favorite show</p>
+        <div className="nav-links">
+          <a href="#home">Home</a>
+          <a href="#workouts">Workouts</a>
+          <a href="#progress">Progress</a>
+        </div>
       </nav>
 
-      {/* HERO */}
-      <section className="hero">
+      {/* Hero */}
+      <section className="hero" id="home">
         <div>
-          <h1>Explore Amazing Movies & Shows</h1>
+          <p className="small-title">YOUR FITNESS JOURNEY</p>
+
+          <h1>
+            Build a stronger
+            <span> version of yourself.</span>
+          </h1>
 
           <p>
-            Search through hundreds of movies and discover
-            something new to watch.
+            Track your workouts, stay consistent and reach your fitness goals.
           </p>
 
-          <div className="search-box">
-            🔍
-            <input
-              type="text"
-              placeholder="Search movies..."
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-            />
-          </div>
+          <a href="#workouts">
+            <button>Start Workout</button>
+          </a>
+        </div>
+
+        <div className="hero-box">
+          💪
         </div>
       </section>
 
-      {/* FILTER */}
-      <div className="filter-section">
-        <h2>Browse Movies</h2>
+      {/* Stats */}
+      <section className="stats">
 
-        <div className="genres">
-          {genres.slice(0, 10).map((item) => (
-            <button
-              key={item}
-              className={genre === item ? "active" : ""}
-              onClick={() => setGenre(item)}
-            >
-              {item}
-            </button>
-          ))}
+        <div className="stat-card">
+          <h3>{workouts.length}</h3>
+          <p>Workouts</p>
         </div>
-      </div>
 
-      {/* MOVIES */}
-      <main className="movie-container">
+        <div className="stat-card">
+          <h3>{completed.length}</h3>
+          <p>Completed</p>
+        </div>
 
-        {filteredMovies.length === 0 ? (
-          <div className="no-results">
-            <h2>😕 No movies found</h2>
-            <p>Try another search or genre.</p>
+        <div className="stat-card">
+          <h3>320</h3>
+          <p>Calories</p>
+        </div>
+
+        <div className="stat-card">
+          <h3>5</h3>
+          <p>Day Streak</p>
+        </div>
+
+      </section>
+
+      {/* Workouts */}
+      <section className="workouts" id="workouts">
+
+        <div className="section-heading">
+          <div>
+            <p className="small-title">TODAY'S PLAN</p>
+            <h2>My Workouts</h2>
           </div>
-        ) : (
-          filteredMovies.map((movie) => (
-            <div
-              className="movie-card"
-              key={movie.id}
-              onClick={() => setSelectedMovie(movie)}
-            >
-              <div className="poster">
-                <img
-                  src={
-                    movie.image
-                      ? movie.image.original
-                      : "https://via.placeholder.com/300x400"
-                  }
-                  alt={movie.name}
-                />
 
-                <div className="rating">
-                  ⭐ {movie.rating.average || "N/A"}
-                </div>
+          <span>
+            {completed.length}/{workouts.length} Completed
+          </span>
+        </div>
+
+        <div className="workout-container">
+
+          {workouts.map((workout) => (
+
+            <div className="workout-card" key={workout.id}>
+
+              <div className="workout-icon">
+                🏋️
               </div>
 
-              <div className="movie-info">
-                <h3>{movie.name}</h3>
+              <div className="workout-info">
+
+                <h3>{workout.name}</h3>
 
                 <p>
-                  {movie.genres.length > 0
-                    ? movie.genres.slice(0, 2).join(" • ")
-                    : "Unknown Genre"}
+                  {workout.sets} Sets × {workout.reps} Reps
                 </p>
 
-                <button>View Details →</button>
-              </div>
-            </div>
-          ))
-        )}
-
-      </main>
-
-      {/* DETAILS MODAL */}
-      {selectedMovie && (
-        <div
-          className="modal"
-          onClick={() => setSelectedMovie(null)}
-        >
-          <div
-            className="modal-content"
-            onClick={(e) => e.stopPropagation()}
-          >
-
-            <button
-              className="close-btn"
-              onClick={() => setSelectedMovie(null)}
-            >
-              ✕
-            </button>
-
-            <div className="details">
-
-              <img
-                src={
-                  selectedMovie.image
-                    ? selectedMovie.image.original
-                    : "https://via.placeholder.com/300x400"
-                }
-                alt={selectedMovie.name}
-              />
-
-              <div className="details-info">
-
-                <h1>{selectedMovie.name}</h1>
-
-                <div className="details-meta">
-                  <span>
-                    ⭐ {selectedMovie.rating.average || "N/A"}
-                  </span>
-
-                  <span>
-                    📅 {selectedMovie.premiered || "N/A"}
-                  </span>
-                </div>
-
-                <p className="genres-text">
-                  {selectedMovie.genres.length > 0
-                    ? selectedMovie.genres.join(" • ")
-                    : "No genres available"}
-                </p>
-
-                <div
-                  className="summary"
-                  dangerouslySetInnerHTML={{
-                    __html:
-                      selectedMovie.summary ||
-                      "No summary available.",
-                  }}
-                />
-
-                {selectedMovie.officialSite && (
-                  <a
-                    href={selectedMovie.officialSite}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    <button className="official-btn">
-                      Visit Official Website ↗
-                    </button>
-                  </a>
-                )}
+                <small>{workout.level}</small>
 
               </div>
+
+              <div className="workout-buttons">
+
+                <button
+                  className="complete-btn"
+                  onClick={() => completeWorkout(workout.id)}
+                >
+                  {completed.includes(workout.id)
+                    ? "Completed"
+                    : "Complete"}
+                </button>
+
+                <button
+                  className="delete-btn"
+                  onClick={() => deleteWorkout(workout.id)}
+                >
+                  Delete
+                </button>
+
+              </div>
+
             </div>
-          </div>
+
+          ))}
+
         </div>
-      )}
 
-      {/* FOOTER */}
+      </section>
+
+      {/* Progress */}
+      <section className="progress" id="progress">
+
+        <p className="small-title">YOUR PROGRESS</p>
+
+        <h2>Weekly Progress</h2>
+
+        <div className="progress-box">
+
+          <div className="progress-info">
+            <span>Workouts completed</span>
+            <strong>
+              {completed.length}/{workouts.length}
+            </strong>
+          </div>
+
+          <div className="progress-bar">
+            <div
+              style={{
+                width:
+                  workouts.length === 0
+                    ? "0%"
+                    : `${(completed.length / workouts.length) * 100}%`,
+              }}
+            ></div>
+          </div>
+
+        </div>
+
+      </section>
+
       <footer>
-        <h3>🎬 MovieExplorer</h3>
-        <p>Built with React & TVMaze API</p>
-        <p>© 2026 MovieExplorer</p>
+        <p>© 2026 FitTrack | Stay Consistent 💪</p>
       </footer>
 
     </div>
